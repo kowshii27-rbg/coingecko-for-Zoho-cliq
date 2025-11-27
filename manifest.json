@@ -1,0 +1,58 @@
+{
+  "name": "CryptoAlerts",
+  "version": "1.0",
+  "description": "Crypto price alerts inside Zoho Cliq using CoinGecko (no external backend required).",
+  "author": "You",
+  "key_value_stores": [
+    {
+      "name": "crypto_alerts",
+      "description": "Stores user crypto alerts (key = user_coin, value = map {coin, target, user_id})"
+    }
+  ],
+  "bots": [
+    {
+      "name": "CryptoAlertsBot",
+      "commands": [
+        {
+          "name": "set-alert",
+          "description": "Set a price alert: /set-alert <coin-id> <target-usd>",
+          "params": [
+            { "name": "coin", "description": "CoinGecko coin id (eg: bitcoin)", "required": true },
+            { "name": "target", "description": "Target price in USD", "required": true }
+          ],
+          "function": "set_alert"
+        },
+        {
+          "name": "list-alerts",
+          "description": "List your active alerts",
+          "params": [],
+          "function": "list_alerts"
+        },
+        {
+          "name": "remove-alert",
+          "description": "Remove an alert: /remove-alert <coin>",
+          "params": [
+            { "name": "coin", "description": "coin id to remove (eg: bitcoin)", "required": true }
+          ],
+          "function": "remove_alert"
+        }
+      ]
+    }
+  ],
+  "functions": [
+    { "name": "set_alert", "file": "set_alert.dg" },
+    { "name": "list_alerts", "file": "list_alerts.dg" },
+    { "name": "remove_alert", "file": "remove_alert.dg" },
+    { "name": "price_alert_scheduler", "file": "price_alert_scheduler.dg" }
+  ],
+  "schedulers": [
+    {
+      "name": "price_alert_scheduler",
+      "function": "price_alert_scheduler",
+      "schedule": "0 */5 * * * *",
+      "description": "Checks crypto price alerts every 5 minutes"
+    }
+  ]
+}
+  
+  

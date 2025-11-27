@@ -1,0 +1,46 @@
+<html>
+<head>
+<style>
+  body { font-family: Arial; padding: 14px; }
+  .news-card {
+    border: 1px solid #ddd;
+    padding: 12px;
+    margin-bottom: 12px;
+    border-radius: 10px;
+  }
+  a { text-decoration: none; color: #005eff; }
+</style>
+</head>
+<body>
+  <h2>📰 Crypto News</h2>
+  <div id="news">Loading...</div>
+
+  <script>
+    async function loadNews() {
+      try {
+        const resp = await fetch("/api/news");
+        const data = await resp.json();
+        if(data.success) {
+          let html = "";
+          data.articles.forEach(n => {
+            html += `
+              <div class="news-card">
+                <b>${n.title}</b><br>
+                <small>${n.source}</small><br><br>
+                <a href="${n.url}" target="_blank">Read Article →</a>
+              </div>`;
+          });
+          document.getElementById("news").innerHTML = html;
+        } else {
+          document.getElementById("news").innerHTML = "No news found.";
+        }
+      } catch(err) {
+        document.getElementById("news").innerHTML = "Failed to load news.";
+        console.error(err);
+      }
+    }
+
+    loadNews();
+  </script>
+</body>
+</html>
